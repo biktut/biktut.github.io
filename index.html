@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>妙妙影院_妙妙影院官方视频门户_妙妙影院原创影视社区</title>
+<meta name="description" content="妙妙影院官方网站，专注原创影视内容与创作者社区的视频品牌门户，提供高清正版影片、幕后故事与创作者访谈。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111a2b'/%3E%3Cpath d='M24 18 L48 32 L24 46 Z' fill='%23e8b04b'/%3E%3C/svg%3E">
+<style>
+:root{
+  --mm-ink:#111a2b;
+  --mm-ink-soft:#1d2a42;
+  --mm-gold:#e8b04b;
+  --mm-gold-deep:#c98f27;
+  --mm-paper:#f6f4ef;
+  --mm-paper-2:#eeeae1;
+  --mm-line:#d8d2c4;
+  --mm-text:#2b3242;
+  --mm-muted:#6b7280;
+  --mm-red:#b8433a;
+  --mm-radius:14px;
+  --mm-shadow:0 10px 30px rgba(17,26,43,.10);
+  --mm-head-h:52px;
+  --mm-nav-h:62px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--mm-head-h) + var(--mm-nav-h) + 12px)}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  background:var(--mm-paper);
+  color:var(--mm-text);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.mm-wrap{width:min(1180px,92vw);margin:0 auto}
+.mm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 公告条 + 页头 吸顶 */
+.mm-topbar-fixed{
+  position:sticky;top:0;z-index:100;
+}
+.mm-bulletin{
+  background:linear-gradient(90deg,var(--mm-ink) 0%,var(--mm-ink-soft) 60%,#2c3a55 100%);
+  color:#f2e8d4;
+  font-size:13.5px;
+  letter-spacing:.2px;
+  border-bottom:1px solid rgba(232,176,75,.35);
+}
+.mm-bulletin-inner{
+  display:flex;align-items:center;gap:12px;
+  padding:9px 0;
+  flex-wrap:wrap;
+}
+.mm-bulletin-badge{
+  flex:0 0 auto;
+  background:var(--mm-gold);color:var(--mm-ink);
+  font-weight:700;font-size:11.5px;letter-spacing:1px;
+  padding:2px 9px;border-radius:4px;
+}
+.mm-bulletin-text{flex:1 1 240px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm-bulletin-text b{color:var(--mm-gold);font-weight:600}
+.mm-bulletin-link{flex:0 0 auto;font-size:12.5px;color:var(--mm-gold);border-bottom:1px dashed rgba(232,176,75,.6)}
+.mm-bulletin-link:hover{color:#fff}
+
+.mm-header{
+  background:rgba(246,244,239,.96);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--mm-line);
+  box-shadow:0 2px 12px rgba(17,26,43,.05);
+}
+.mm-header-inner{
+  display:flex;align-items:center;gap:18px;
+  height:var(--mm-nav-h);
+}
+.mm-logo{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.mm-logo-mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(140deg,var(--mm-ink),#3a4a6b);
+  display:grid;place-items:center;
+}
+.mm-logo-mark svg{width:16px;height:16px}
+.mm-logo-name{font-size:19px;font-weight:800;letter-spacing:.5px;color:var(--mm-ink)}
+.mm-logo-name span{color:var(--mm-gold-deep)}
+.mm-nav{display:flex;align-items:center;gap:4px;flex:1 1 auto;min-width:0}
+.mm-nav a{
+  padding:7px 11px;border-radius:8px;font-size:14.5px;color:var(--mm-text);
+  white-space:nowrap;transition:.2s;
+}
+.mm-nav a:hover{background:var(--mm-paper-2);color:var(--mm-ink)}
+.mm-search{
+  flex:0 0 220px;display:flex;align-items:center;gap:6px;
+  background:#fff;border:1px solid var(--mm-line);border-radius:999px;
+  padding:5px 6px 5px 14px;
+}
+.mm-search input{border:none;outline:none;background:none;font-size:13.5px;flex:1 1 auto;min-width:0;color:var(--mm-text)}
+.mm-search button{
+  flex:0 0 auto;background:var(--mm-ink);color:#f4e6c8;font-size:12.5px;
+  padding:5px 12px;border-radius:999px;transition:.2s;
+}
+.mm-search button:hover{background:var(--mm-gold-deep);color:#fff}
+.mm-burger{
+  display:none;flex-direction:column;gap:4px;padding:8px;border-radius:8px;
+}
+.mm-burger span{width:20px;height:2px;background:var(--mm-ink);border-radius:2px;transition:.25s}
+.mm-burger.mm-open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.mm-burger.mm-open span:nth-child(2){opacity:0}
+.mm-burger.mm-open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mm-search-feedback{
+  font-size:12px;color:var(--mm-gold-deep);margin-top:6px;min-height:16px;
+  width:max(220px,26vw);
+}
+
+/* Hero 5:5 大幅图文 */
+.mm-hero{
+  padding:44px 0 54px;
+  background:
+    radial-gradient(circle at 88% 12%,rgba(232,176,75,.16),transparent 42%),
+    radial-gradient(circle at 6% 92%,rgba(29,42,66,.10),transparent 46%);
+}
+.mm-hero-grid{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr);
+  gap:40px;align-items:center;
+}
+.mm-hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12.5px;letter-spacing:2px;color:var(--mm-gold-deep);
+  font-weight:700;text-transform:uppercase;margin-bottom:14px;
+}
+.mm-hero-eyebrow::before{content:"";width:26px;height:2px;background:var(--mm-gold-deep)}
+.mm-hero h1{
+  font-size:clamp(30px,3.6vw,46px);line-height:1.18;color:var(--mm-ink);
+  font-weight:900;letter-spacing:.5px;margin-bottom:16px;
+}
+.mm-hero h1 em{font-style:normal;color:var(--mm-gold-deep);position:relative}
+.mm-hero-lead{font-size:15.5px;color:#3d4658;max-width:34em}
+.mm-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 26px}
+.mm-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 22px;border-radius:999px;font-size:14.5px;font-weight:600;
+  transition:.2s;
+}
+.mm-btn-primary{background:var(--mm-ink);color:#f6e9cd}
+.mm-btn-primary:hover{background:var(--mm-gold-deep);color:#fff;transform:translateY(-1px)}
+.mm-btn-ghost{border:1px solid var(--mm-ink);color:var(--mm-ink)}
+.mm-btn-ghost:hover{background:var(--mm-ink);color:#f6e9cd}
+.mm-hero-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;max-width:430px;
+}
+.mm-stat{
+  background:#fff;border:1px solid var(--mm-line);border-radius:12px;
+  padding:12px 14px;box-shadow:0 2px 8px rgba(17,26,43,.04);
+}
+.mm-stat b{display:block;font-size:21px;color:var(--mm-ink);font-weight:800;line-height:1.2}
+.mm-stat span{font-size:12px;color:var(--mm-muted)}
+.mm-hero-figure{
+  position:relative;border-radius:20px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(17,26,43,.22);
+  border:1px solid rgba(17,26,43,.08);
+}
+.mm-hero-figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.mm-hero-tag{
+  position:absolute;left:16px;top:16px;
+  background:rgba(17,26,43,.82);color:#f4e6c8;font-size:12px;
+  padding:5px 12px;border-radius:999px;letter-spacing:1px;backdrop-filter:blur(4px);
+}
+.mm-hero-play{
+  position:absolute;right:16px;bottom:16px;
+  background:rgba(246,244,239,.94);color:var(--mm-ink);
+  display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
+  padding:7px 14px;border-radius:999px;
+}
+.mm-hero-play svg{width:12px;height:12px}
+
+/* 通用 section */
+.mm-section{padding:52px 0}
+.mm-section.alt{background:#fff;border-top:1px solid var(--mm-line);border-bottom:1px solid var(--mm-line)}
+.mm-sec-head{margin-bottom:28px;max-width:760px}
+.mm-sec-kicker{
+  font-size:12px;letter-spacing:2px;color:var(--mm-gold-deep);
+  font-weight:700;text-transform:uppercase;margin-bottom:8px;
+}
+.mm-sec-head h2{
+  font-size:clamp(23px,2.4vw,31px);color:var(--mm-ink);font-weight:800;line-height:1.28;
+}
+.mm-sec-head p{font-size:15px;color:var(--mm-muted);margin-top:10px}
+
+/* 焦点 + 视频列表布局：一幅重点大图与文字列表 */
+.mm-focus-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:28px;align-items:start}
+.mm-focus-card{
+  background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--mm-line);
+  box-shadow:var(--mm-shadow);
+}
+.mm-focus-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.mm-focus-body{padding:20px 22px 22px}
+.mm-focus-body h3{font-size:20px;color:var(--mm-ink);font-weight:800;line-height:1.35;margin-bottom:9px}
+.mm-focus-body p{font-size:14.5px;color:#48505f}
+.mm-meta-row{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:12.5px;color:var(--mm-muted);align-items:center}
+.mm-chip{
+  display:inline-block;background:var(--mm-paper-2);color:#4c5466;
+  border-radius:999px;padding:2px 10px;font-size:12px;
+}
+.mm-chip.gold{background:rgba(232,176,75,.18);color:var(--mm-gold-deep)}
+.mm-act-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.mm-act{
+  font-size:12.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--mm-line);
+  background:#fff;color:#48505f;transition:.18s;display:inline-flex;align-items:center;gap:5px;
+}
+.mm-act:hover{border-color:var(--mm-gold-deep);color:var(--mm-gold-deep)}
+.mm-act.mm-liked{background:var(--mm-gold);border-color:var(--mm-gold);color:var(--mm-ink);font-weight:700}
+.mm-act.mm-saved{background:var(--mm-ink);border-color:var(--mm-ink);color:#f4e6c8;font-weight:700}
+
+.mm-vlist{display:flex;flex-direction:column;gap:12px}
+.mm-vitem{
+  display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;
+  background:#fff;border:1px solid var(--mm-line);border-radius:12px;
+  padding:14px 16px;transition:.2s;
+}
+.mm-vitem:hover{border-color:var(--mm-gold);transform:translateX(3px);box-shadow:0 6px 18px rgba(17,26,43,.08)}
+.mm-vindex{
+  font-size:15px;font-weight:800;color:var(--mm-gold-deep);
+  line-height:1.4;font-family:Georgia,serif;
+}
+.mm-vitem h3{font-size:15px;color:var(--mm-ink);font-weight:700;line-height:1.4}
+.mm-vitem p{font-size:13px;color:var(--mm-muted);margin-top:4px}
+.mm-vitem .mm-meta-row{margin-top:8px;font-size:12px;gap:6px 12px}
+
+/* 专题模块 */
+.mm-topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mm-topic{
+  background:#fff;border:1px solid var(--mm-line);border-radius:16px;
+  padding:22px;display:flex;flex-direction:column;gap:10px;transition:.2s;
+}
+.mm-topic:hover{transform:translateY(-3px);box-shadow:var(--mm-shadow)}
+.mm-topic-tag{font-size:11.5px;letter-spacing:1px;color:var(--mm-red);font-weight:700}
+.mm-topic h3{font-size:17px;color:var(--mm-ink);font-weight:800;line-height:1.4}
+.mm-topic p{font-size:13.5px;color:var(--mm-muted)}
+.mm-topic ul{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.mm-topic ul li{font-size:13px;color:#48505f;padding-left:16px;position:relative}
+.mm-topic ul li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--mm-gold-deep)}
+.mm-topic-foot{
+  margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;color:var(--mm-muted);border-top:1px dashed var(--mm-line);padding-top:10px;
+}
+.mm-topic-full{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;overflow:hidden;padding:0}
+.mm-topic-full img{width:100%;height:100%;min-height:220px;object-fit:cover;aspect-ratio:auto}
+.mm-topic-full .mm-topic-inner{padding:24px 26px;display:flex;flex-direction:column;gap:10px}
+
+/* 关键词解析 / 品牌深度解析 */
+.mm-deep{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:38px;align-items:start}
+.mm-deep h2{margin-bottom:18px}
+.mm-deep h3{font-size:17.5px;color:var(--mm-ink);font-weight:800;margin:22px 0 8px;line-height:1.4}
+.mm-deep p{font-size:14.6px;color:#3f4757;margin-bottom:6px;text-align:justify}
+.mm-deep-aside{display:flex;flex-direction:column;gap:16px;position:sticky;top:calc(var(--mm-head-h) + var(--mm-nav-h) + 20px)}
+.mm-aside-card{
+  background:linear-gradient(160deg,var(--mm-ink),#2c3a55);color:#e9e3d3;
+  border-radius:16px;padding:22px;box-shadow:var(--mm-shadow);
+}
+.mm-aside-card h3{font-size:15px;color:var(--mm-gold);font-weight:800;margin-bottom:12px;letter-spacing:.5px}
+.mm-aside-card ol{display:flex;flex-direction:column;gap:10px;counter-reset:mmli}
+.mm-aside-card ol li{
+  counter-increment:mmli;font-size:13.3px;color:#d7d2c4;padding-left:26px;position:relative;line-height:1.6;
+}
+.mm-aside-card ol li::before{
+  content:counter(mmli,decimal-leading-zero);
+  position:absolute;left:0;top:0;font-family:Georgia,serif;font-size:13px;
+  color:var(--mm-gold);font-weight:700;
+}
+.mm-aside-card p{font-size:13px;color:#c9c3b2}
+
+/* 作者区：双列简介 */
+.mm-author-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mm-author{
+  display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;
+  background:#fff;border:1px solid var(--mm-line);border-radius:16px;padding:20px;
+  transition:.2s;
+}
+.mm-author:hover{border-color:var(--mm-gold);box-shadow:var(--mm-shadow)}
+.mm-avatar{
+  width:60px;height:60px;border-radius:14px;display:grid;place-items:center;
+  font-size:22px;font-weight:800;color:#fff;letter-spacing:1px;
+}
+.mm-author h3{font-size:16px;color:var(--mm-ink);font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mm-author h3 .mm-verify{font-size:10.5px;background:rgba(232,176,75,.2);color:var(--mm-gold-deep);border-radius:4px;padding:1px 6px;font-weight:700}
+.mm-author .mm-author-field{font-size:12.5px;color:var(--mm-gold-deep);font-weight:600;margin:2px 0 6px}
+.mm-author p{font-size:13.2px;color:#4b5364;line-height:1.65}
+.mm-author-figures{display:flex;gap:14px;margin-top:9px;font-size:12px;color:var(--mm-muted)}
+.mm-author-figures b{color:var(--mm-ink)}
+.mm-author-more{
+  margin-top:10px;font-size:12.5px;color:var(--mm-gold-deep);font-weight:600;
+  border-bottom:1px dashed rgba(201,143,39,.5);width:fit-content;
+}
+
+/* 评论区：双列短评 */
+.mm-comment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mm-comment{
+  background:#fff;border:1px solid var(--mm-line);border-radius:14px;padding:18px 20px;
+}
+.mm-comment-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.mm-c-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;flex:0 0 auto}
+.mm-comment-head strong{font-size:13.5px;color:var(--mm-ink)}
+.mm-comment-head span{font-size:11.5px;color:var(--mm-muted);margin-left:auto}
+.mm-comment p{font-size:13.4px;color:#4b5364;line-height:1.7}
+.mm-comment .mm-stars{color:var(--mm-gold-deep);font-size:12px;letter-spacing:1px;margin-top:6px}
+
+/* 数据榜单 */
+.mm-rank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mm-rank{
+  background:#fff;border:1px solid var(--mm-line);border-radius:16px;padding:20px;
+}
+.mm-rank h3{font-size:15px;color:var(--mm-ink);font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.mm-rank h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--mm-gold-deep)}
+.mm-rank ol{display:flex;flex-direction:column;gap:11px}
+.mm-rank li{
+  display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;
+  font-size:13.2px;color:#414a5b;
+}
+.mm-rank li em{font-style:normal;font-family:Georgia,serif;color:var(--mm-gold-deep);font-weight:700;font-size:13px}
+.mm-rank li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm-rank li i{font-style:normal;font-size:11.5px;color:var(--mm-muted)}
+
+/* 企业动态 & FAQ & 合作 */
+.mm-news-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:34px;align-items:start}
+.mm-news-list{display:flex;flex-direction:column;gap:0}
+.mm-news-item{
+  display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;
+  padding:15px 0;border-bottom:1px dashed var(--mm-line);
+}
+.mm-news-item:first-child{padding-top:0}
+.mm-news-date{font-size:12.5px;color:var(--mm-gold-deep);font-weight:700;font-family:Georgia,serif;letter-spacing:.5px}
+.mm-news-item h3{font-size:14.8px;color:var(--mm-ink);font-weight:700;line-height:1.5}
+.mm-news-item p{font-size:13px;color:var(--mm-muted);margin-top:3px}
+.mm-faq{display:flex;flex-direction:column;gap:10px}
+.mm-faq details{
+  background:#fff;border:1px solid var(--mm-line);border-radius:12px;padding:0 16px;
+  transition:.2s;
+}
+.mm-faq details[open]{border-color:var(--mm-gold)}
+.mm-faq summary{
+  list-style:none;cursor:pointer;font-size:14px;font-weight:600;color:var(--mm-ink);
+  padding:13px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.mm-faq summary::-webkit-details-marker{display:none}
+.mm-faq summary::after{
+  content:"+";font-size:17px;color:var(--mm-gold-deep);font-weight:700;line-height:1;
+  transition:.2s;
+}
+.mm-faq details[open] summary::after{content:"–"}
+.mm-faq details p{font-size:13.4px;color:#4b5364;padding:0 0 14px}
+
+.mm-partner-wall{display:flex;flex-wrap:wrap;gap:12px}
+.mm-partner{
+  flex:1 1 150px;background:#fff;border:1px solid var(--mm-line);border-radius:12px;
+  padding:16px 18px;text-align:center;
+}
+.mm-partner b{display:block;font-size:14.5px;color:var(--mm-ink);font-weight:800;letter-spacing:.5px}
+.mm-partner span{font-size:11.5px;color:var(--mm-muted)}
+
+/* 投稿区 */
+.mm-submit{
+  background:linear-gradient(135deg,var(--mm-ink) 0%,#2c3a55 55%,#3d4c69 100%);
+  border-radius:20px;padding:36px 38px;color:#ece6d6;
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px;align-items:center;
+  box-shadow:var(--mm-shadow);
+}
+.mm-submit h2{font-size:clamp(21px,2.2vw,27px);font-weight:800;color:#fff;line-height:1.3;margin-bottom:10px}
+.mm-submit p{font-size:14px;color:#c8c2b2;max-width:46em}
+.mm-submit-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.mm-submit-actions .mm-btn{justify-content:center}
+.mm-btn-gold{background:var(--mm-gold);color:var(--mm-ink);font-weight:800}
+.mm-btn-gold:hover{background:#f2c263;transform:translateY(-1px)}
+.mm-btn-line{border:1px solid rgba(244,230,200,.55);color:#f4e6c8}
+.mm-btn-line:hover{background:rgba(244,230,200,.14)}
+.mm-submit-steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mm-submit-steps span{
+  font-size:11.8px;border:1px solid rgba(244,230,200,.32);border-radius:999px;
+  padding:3px 11px;color:#e5dcc6;
+}
+
+/* footer */
+.mm-footer{background:var(--mm-ink);color:#aeb5c4;padding:46px 0 26px;font-size:13.4px}
+.mm-footer-grid{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:30px}
+.mm-footer h3{font-size:14px;color:#f0ebdd;font-weight:800;margin-bottom:12px;letter-spacing:.5px}
+.mm-footer-brand p{font-size:13px;line-height:1.8;color:#9aa3b5;max-width:30em}
+.mm-footer-brand .mm-logo-name{color:#f0ebdd;font-size:18px;margin:0 0 10px}
+.mm-footer ul{display:flex;flex-direction:column;gap:8px}
+.mm-footer ul a{font-size:13px;color:#9aa3b5;transition:.15s}
+.mm-footer ul a:hover{color:var(--mm-gold)}
+.mm-footer-bottom{
+  margin-top:32px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;
+  font-size:12.2px;color:#818b9e;
+}
+
+/* 回到顶部 */
+.mm-top-btn{
+  position:fixed;right:22px;bottom:26px;z-index:90;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--mm-ink);color:#f2e5c6;display:grid;place-items:center;
+  box-shadow:0 8px 22px rgba(17,26,43,.3);
+  opacity:0;pointer-events:none;transition:.25s;
+}
+.mm-top-btn.mm-show{opacity:1;pointer-events:auto}
+.mm-top-btn:hover{background:var(--mm-gold-deep);color:#fff}
+
+/* Toast / Modal */
+.mm-toast{
+  position:fixed;left:50%;bottom:80px;transform:translate(-50%,16px);
+  background:rgba(17,26,43,.94);color:#f4e6c8;font-size:13.5px;
+  padding:10px 20px;border-radius:999px;z-index:200;
+  opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 26px rgba(0,0,0,.28);
+}
+.mm-toast.mm-show{opacity:1;transform:translate(-50%,0)}
+.mm-modal-mask{
+  position:fixed;inset:0;background:rgba(17,26,43,.55);backdrop-filter:blur(3px);
+  z-index:150;display:none;align-items:center;justify-content:center;padding:20px;
+}
+.mm-modal-mask.mm-show{display:flex}
+.mm-modal{
+  background:var(--mm-paper);border-radius:18px;max-width:520px;width:100%;
+  padding:26px 26px 22px;box-shadow:0 30px 70px rgba(0,0,0,.35);max-height:86vh;overflow:auto;
+  border:1px solid var(--mm-line);
+}
+.mm-modal h3{font-size:18px;color:var(--mm-ink);font-weight:800;margin-bottom:8px}
+.mm-modal p{font-size:13.6px;color:#4b5364;margin-bottom:6px}
+.mm-modal-close{
+  float:right;font-size:20px;line-height:1;color:var(--mm-muted);
+}
+.mm-modal-close:hover{color:var(--mm-ink)}
+.mm-modal .mm-form{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.mm-modal .mm-form input,.mm-modal .mm-form textarea{
+  font-family:inherit;font-size:13.5px;color:var(--mm-text);
+  border:1px solid var(--mm-line);border-radius:10px;padding:10px 12px;
+  background:#fff;outline:none;resize:vertical;
+}
+.mm-modal .mm-form input:focus,.mm-modal .mm-form textarea:focus{border-color:var(--mm-gold-deep)}
+.mm-modal .mm-form button{
+  background:var(--mm-ink);color:#f4e6c8;border-radius:999px;padding:10px 18px;
+  font-size:14px;font-weight:700;transition:.2s;
+}
+.mm-modal .mm-form button:hover{background:var(--mm-gold-deep);color:#fff}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .mm-hero-grid{grid-template-columns:1fr;gap:30px}
+  .mm-hero-figure{order:-1}
+  .mm-focus-grid{grid-template-columns:1fr}
+  .mm-deep{grid-template-columns:1fr}
+  .mm-deep-aside{position:static;flex-direction:row;flex-wrap:wrap}
+  .mm-deep-aside .mm-aside-card{flex:1 1 260px}
+  .mm-news-grid{grid-template-columns:1fr;gap:26px}
+  .mm-submit{grid-template-columns:1fr}
+  .mm-footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:860px){
+  :root{--mm-nav-h:58px}
+  .mm-nav{
+    display:none;position:absolute;left:0;right:0;top:calc(var(--mm-head-h) + var(--mm-nav-h));
+    background:#fff;border-bottom:1px solid var(--mm-line);
+    flex-direction:column;align-items:stretch;gap:0;padding:8px 4vw 14px;
+    box-shadow:0 16px 30px rgba(17,26,43,.12);
+  }
+  .mm-nav.mm-open{display:flex}
+  .mm-nav a{padding:11px 12px;border-radius:8px;font-size:15px}
+  .mm-burger{display:flex;margin-left:auto}
+  .mm-search{display:none}
+  .mm-header-inner{position:relative}
+  .mm-topic-grid{grid-template-columns:1fr}
+  .mm-author-grid{grid-template-columns:1fr}
+  .mm-comment-grid{grid-template-columns:1fr}
+  .mm-rank-grid{grid-template-columns:1fr}
+  .mm-topic-full{grid-template-columns:1fr}
+  .mm-topic-full img{min-height:180px;aspect-ratio:16/9}
+  .mm-bulletin-text{white-space:normal;line-height:1.5}
+}
+@media (max-width:560px){
+  .mm-hero-stats{grid-template-columns:1fr 1fr}
+  .mm-footer-grid{grid-template-columns:1fr}
+  .mm-news-item{grid-template-columns:74px minmax(0,1fr);gap:12px}
+  .mm-author{grid-template-columns:48px minmax(0,1fr);padding:16px}
+  .mm-avatar{width:48px;height:48px;border-radius:12px;font-size:18px}
+  .mm-submit{padding:26px 22px}
+  .mm-section{padding:40px 0}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="mm-topbar-fixed">
+  <div class="mm-bulletin">
+    <div class="mm-wrap mm-bulletin-inner">
+      <span class="mm-bulletin-badge">官方发布</span>
+      <span class="mm-bulletin-text"><b>11 月 22 日更新：</b>「城市微光」第二季第 6 集上线，新增 12 位原创创作者入驻，高清 4K 片单同步开放下载。</span>
+      <a class="mm-bulletin-link" href="#mm-news">查看全部动态</a>
+    </div>
+  </div>
+  <header class="mm-header">
+    <div class="mm-wrap mm-header-inner">
+      <a class="mm-logo" href="#mm-hero" aria-label="妙妙影院官方网站首页">
+        <span class="mm-logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M22 16 L50 32 L22 48 Z" fill="#e8b04b"/></svg>
+        </span>
+        <span class="mm-logo-name">妙妙<span>影院</span></span>
+      </a>
+      <nav class="mm-nav" id="mmNav" aria-label="主导航">
+        <a href="#mm-hero">首页</a>
+        <a href="#mm-focus">焦点内容</a>
+        <a href="#mm-topics">专题企划</a>
+        <a href="#mm-deep">品牌解析</a>
+        <a href="#mm-authors">创作者</a>
+        <a href="#mm-voices">用户口碑</a>
+        <a href="#mm-news">企业动态</a>
+        <a href="#mm-submit">投稿</a>
+      </nav>
+      <div class="mm-search">
+        <input id="mmSearchInput" type="search" placeholder="搜索影片、创作者或专题" aria-label="站内搜索">
+        <button type="button" id="mmSearchBtn">搜索</button>
+      </div>
+      <div class="mm-search-feedback" id="mmSearchFeedback" role="status" aria-live="polite"></div>
+      <button class="mm-burger" id="mmBurger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mmNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+</div>
+
+<main>
+
+  <!-- 首屏 -->
+  <section class="mm-hero" id="mm-hero">
+    <div class="mm-wrap mm-hero-grid">
+      <div class="mm-hero-copy">
+        <div class="mm-hero-eyebrow">妙妙影院 · 原创影视官网</div>
+        <h1>妙妙影院，让每一部<em>原创影像</em>都被认真看见</h1>
+        <p class="mm-hero-lead">
+          作为深耕原创影视领域的视频品牌，妙妙影院官方网站以高清、正版、专业为底色，持续运营一个属于创作者与观众的内容生态。我们相信真实的故事自带力量，也相信陪伴是最长久的品牌承诺。
+        </p>
+        <div class="mm-hero-actions">
+          <a class="mm-btn mm-btn-primary" href="#mm-focus">进入焦点片单</a>
+          <a class="mm-btn mm-btn-ghost" href="#mm-submit">创作者投稿</a>
+        </div>
+        <div class="mm-hero-stats">
+          <div class="mm-stat"><b>2,860+</b><span>原创影像作品</span></div>
+          <div class="mm-stat"><b>128 万</b><span>社区注册用户</span></div>
+          <div class="mm-stat"><b>4.9 / 5</b><span>用户口碑评分</span></div>
+        </div>
+      </div>
+      <figure class="mm-hero-figure">
+        <span class="mm-hero-tag">本季主推 · 城市微光</span>
+        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23162036'/%3E%3Cstop offset='0.55' stop-color='%233a4a6b'/%3E%3Cstop offset='1' stop-color='%23c98f27'/%3E%3C/linearGradient%3E%3ClinearGradient id='road' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e8b04b'/%3E%3Cstop offset='1' stop-color='%23b8433a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23sky)'/%3E%3Ccircle cx='610' cy='150' r='58' fill='%23f4e6c8' opacity='0.9'/%3E%3Ccircle cx='610' cy='150' r='96' fill='%23f4e6c8' opacity='0.12'/%3E%3Crect x='0' y='380' width='800' height='220' fill='%23111a2b'/%3E%3Cpath d='M0 380 L140 300 L220 340 L330 280 L440 350 L560 290 L680 345 L800 300 L800 380 Z' fill='%23273452'/%3E%3Cpath d='M-20 600 L300 380 L420 380 L820 600 Z' fill='url(%23road)' opacity='0.55'/%3E%3Cpath d='M380 380 L340 600 L420 600 L430 380 Z' fill='%23f6f4ef' opacity='0.85'/%3E%3Cg fill='%23111a2b'%3E%3Crect x='80' y='250' width='54' height='150'/%3E%3Crect x='150' y='210' width='42' height='190'/%3E%3Crect x='205' y='280' width='60' height='120'/%3E%3Crect x='620' y='230' width='48' height='170'/%3E%3Crect x='688' y='275' width='66' height='125'/%3E%3C/g%3E%3Cg fill='%23e8b04b' opacity='0.85'%3E%3Crect x='92' y='272' width='9' height='12'/%3E%3Crect x='112' y='272' width='9' height='12'/%3E%3Crect x='92' y='300' width='9' height='12'/%3E%3Crect x='112' y='326' width='9' height='12'/%3E%3Crect x='160' y='236' width='8' height='10'/%3E%3Crect x='176' y='236' width='8' height='10'/%3E%3Crect x='160' y='264' width='8' height='10'/%3E%3Crect x='636' y='252' width='8' height='11'/%3E%3Crect x='654' y='252' width='8' height='11'/%3E%3Crect x='704' y='298' width='9' height='12'/%3E%3Crect x='726' y='298' width='9' height='12'/%3E%3C/g%3E%3Cg fill='%23ffffff' opacity='0.55'%3E%3Ccircle cx='120' cy='90' r='2'/%3E%3Ccircle cx='210' cy='60' r='1.6'/%3E%3Ccircle cx='300' cy='120' r='2'/%3E%3Ccircle cx='470' cy='70' r='1.5'/%3E%3Ccircle cx='700' cy='80' r='2'/%3E%3Ccircle cx='740' cy='160' r='1.5'/%3E%3C/g%3E%3C/svg%3E" alt="妙妙影院本季主推城市微光夜晚街道灯光主视觉" width="800" height="600">
+        <span class="mm-hero-play">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2 L14 8 L4 14 Z" fill="currentColor"/></svg>
+          先导片 · 03:42
+        </span>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 焦点内容 + 视频列表 -->
+  <section class="mm-section alt" id="mm-focus">
+    <div class="mm-wrap">
+      <div class="mm-sec-head">
+        <div class="mm-sec-kicker">Focus · 焦点内容</div>
+        <h2>妙妙影院本期精品内容与热门视频</h2>
+        <p>平台编辑每周从原创片库中挑选值得反复观看的作品，覆盖人物访谈、城市探索与创作幕后多个方向。</p>
+      </div>
+      <div class="mm-focus-grid">
+        <article class="mm-focus-card">
+          <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 540'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f6f4ef'/%3E%3Cstop offset='1' stop-color='%23d8d2c4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='960' height='540' fill='url(%23bg)'/%3E%3Crect x='0' y='0' width='960' height='540' fill='%23111a2b' opacity='0.04'/%3E%3Crect x='70' y='70' width='430' height='400' rx='12' fill='%23111a2b'/%3E%3Crect x='92' y='92' width='386' height='240' rx='8' fill='%233a4a6b'/%3E%3Cpath d='M92 332 L240 200 L330 278 L420 190 L478 240 L478 332 Z' fill='%23c98f27' opacity='0.8'/%3E%3Ccircle cx='392' cy='150' r='26' fill='%23f4e6c8'/%3E%3Crect x='92' y='352' width='280' height='14' rx='7' fill='%23f6f4ef' opacity='0.7'/%3E%3Crect x='92' y='382' width='200' height='10' rx='5' fill='%23f6f4ef' opacity='0.4'/%3E%3Crect x='92' y='410' width='340' height='10' rx='5' fill='%23f6f4ef' opacity='0.3'/%3E%3Ccircle cx='210' cy='530' r='0'/%3E%3Cg%3E%3Ccircle cx='700' cy='170' r='78' fill='%23e8b04b' opacity='0.85'/%3E%3Ccircle cx='700' cy='170' r='46' fill='%23f6f4ef'/%3E%3Cpath d='M688 148 L722 170 L688 192 Z' fill='%23111a2b'/%3E%3C/g%3E%3Crect x='600' y='300' width='300' height='150' rx='12' fill='%23111a2b'/%3E%3Crect x='620' y='322' width='180' height='12' rx='6' fill='%23e8b04b'/%3E%3Crect x='620' y='350' width='250' height='8' rx='4' fill='%23f6f4ef' opacity='0.55'/%3E%3Crect x='620' y='370' width='220' height='8' rx='4' fill='%23f6f4ef' opacity='0.4'/%3E%3Crect x='620' y='390' width='160' height='8' rx='4' fill='%23f6f4ef' opacity='0.3'/%3E%3Crect x='620' y='414' width='90' height='22' rx='11' fill='%23e8b04b'/%3E%3C/svg%3E" alt="妙妙影院焦点内容城市微光纪录片的片场与主创访谈画面" width="960" height="540">
+          <div class="mm-focus-body">
+            <div class="mm-meta-row">
+              <span class="mm-chip gold">本期焦点</span>
+              <span>纪录片 · 42 分钟</span>
+              <span>导演：沈知遥</span>
+            </div>
+            <h3>《城市微光》第 6 集：凌晨四点的早餐铺，与一座城的醒来</h3>
+            <p>镜头跟随三家早餐铺的经营者，从凌晨备料拍到第一缕天光。妙妙影院用高清影像记录普通人的日常，也记录一座城市最真实的心跳。本片为平台原创正版内容，支持完整弹幕与创作手记。</p>
+            <div class="mm-meta-row">
+              <span>播放 38.6 万</span><span>点赞 2.1 万</span><span>收藏 9,840</span>
+            </div>
+            <div class="mm-act-row">
+              <button class="mm-act" data-mm-like type="button">♥ 点赞 <span data-mm-count="21000">2.1 万</span></button>
+              <button class="mm-act" data-mm-save type="button">☆ 收藏</button>
+              <button class="mm-act" data-mm-share type="button">↗ 分享</button>
+              <button class="mm-act" data-mm-comment type="button">💬 评论</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="mm-vlist">
+          <article class="mm-vitem">
+            <div class="mm-vindex">01</div>
+            <div>
+              <h3>跟着摄影师走街串巷：一台老相机拍出的城市质感</h3>
+              <p>实用技巧向，讲解自然光下的构图与配色思路。</p>
+              <div class="mm-meta-row"><span class="mm-chip">教程干货</span><span>顾南野</span><span>12.4 万播放</span></div>
+            </div>
+          </article>
+          <article class="mm-vitem">
+            <div class="mm-vindex">02</div>
+            <div>
+              <h3>导演访谈：为什么我们坚持用长镜头讲普通人的故事</h3>
+              <p>人物访谈实录，拆解一场戏的调度与情绪节奏。</p>
+              <div class="mm-meta-row"><span class="mm-chip">人物访谈</span><span>沈知遥</span><span>9.7 万播放</span></div>
+            </div>
+          </article>
+          <article class="mm-vitem">
+            <div class="mm-vindex">03</div>
+            <div>
+              <h3>从脚本到成片：一支 3 分钟短片的 11 个制作步骤</h3>
+              <p>创作幕后全流程公开，附可下载的分镜模板。</p>
+              <div class="mm-meta-row"><span class="mm-chip">创作幕后</span><span>程一白</span><span>8.3 万播放</span></div>
+            </div>
+          </article>
+          <article class="mm-vitem">
+            <div class="mm-vindex">04</div>
+            <div>
+              <h3>旧巷新生：三座老房子改造后的生活影像</h3>
+              <p>在地文化观察，记录居民与空间的相处方式。</p>
+              <div class="mm-meta-row"><span class="mm-chip">在地文化</span><span>林小满</span><span>7.9 万播放</span></div>
+            </div>
+          </article>
+          <article class="mm-vitem">
+            <div class="mm-vindex">05</div>
+            <div>
+              <h3>深夜电台影像化：把听众来信拍成 5 个片段</h3>
+              <p>情感故事单元，用影像回应陌生人的心事。</p>
+              <div class="mm-meta-row"><span class="mm-chip">情感故事</span><span>苏念安</span><span>6.2 万播放</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 专题企划 -->
+  <section class="mm-section" id="mm-topics">
+    <div class="mm-wrap">
+      <div class="mm-sec-head">
+        <div class="mm-sec-kicker">Series · 专题企划</div>
+        <h2>妙妙影院的长期企划与精品专题</h2>
+        <p>专题不是合集，而是有主题、有策划、有节奏的内容企划。每个专题持续更新，由平台与创作者共同维护内容品质。</p>
+      </div>
+      <div class="mm-topic-grid">
+        <article class="mm-topic mm-topic-full">
+          <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 560'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231d2a42'/%3E%3Cstop offset='1' stop-color='%234a5b7d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='720' height='560' fill='url(%23g1)'/%3E%3Cg stroke='%23e8b04b' stroke-width='2' fill='none' opacity='0.85'%3E%3Cpath d='M60 460 L120 300 L190 380 L260 220 L340 330 L420 180 L500 310 L580 240 L660 360'/%3E%3C/g%3E%3Cg fill='%23f6f4ef'%3E%3Ccircle cx='120' cy='300' r='7'/%3E%3Ccircle cx='260' cy='220' r='7'/%3E%3Ccircle cx='420' cy='180' r='7'/%3E%3Ccircle cx='580' cy='240' r='7'/%3E%3C/g%3E%3Crect x='70' y='70' width='180' height='26' rx='13' fill='%23e8b04b'/%3E%3Crect x='70' y='112' width='300' height='12' rx='6' fill='%23f6f4ef' opacity='0.6'/%3E%3Crect x='70' y='136' width='240' height='10' rx='5' fill='%23f6f4ef' opacity='0.35'/%3E%3Ccircle cx='600' cy='90' r='34' fill='%23b8433a' opacity='0.9'/%3E%3Cpath d='M588 76 L616 90 L588 104 Z' fill='%23f6f4ef'/%3E%3C/svg%3E" alt="妙妙影院城市微光专题企划的城市夜景路线与影像节点示意" width="720" height="560">
+          <div class="mm-topic-inner">
+            <span class="mm-topic-tag">重点专题 · 持续更新</span>
+            <h3>城市微光：用影像给每座城市写一封长信</h3>
+            <p>由妙妙影院官方发起、面向全国创作者开放的城市探索企划。每一集聚焦一个街区，记录当地人的清晨与深夜，展现真实而温暖的城市肌理。目前已更新至第二季第 6 集。</p>
+            <ul>
+              <li>第 6 集《凌晨四点的早餐铺》已上线，附导演手记与拍摄地图。</li>
+              <li>第 7 集《旧书店的最后一盏灯》进入后期，预计 12 月初发布。</li>
+              <li>创作者投稿通道开放中，入选作品将获得官方推荐位与制作支持。</li>
+            </ul>
+            <div class="mm-topic-foot"><span>已更新 18 集</span><span>参与创作者 46 位</span></div>
+          </div>
+        </article>
+
+        <article class="mm-topic">
+          <span class="mm-topic-tag">创作幕后</span>
+          <h3>一支短片是怎样炼成的</h3>
+          <p>从灵感、剧本、勘景到剪辑调色，完整拆解原创短片的制作链路。</p>
+          <ul>
+            <li>《分镜不是画得多，而是想得清楚》</li>
+            <li>《预算 3000 元也能拍出电影感》</li>
+            <li>《剪辑节奏：让观众忘记时间》</li>
+          </ul>
+          <div class="mm-topic-foot"><span>更新中</span><span>第 3 季</span></div>
+        </article>
+
+        <article class="mm-topic">
+          <span class="mm-topic-tag">人物访谈</span>
+          <h3>镜头背后的人</h3>
+          <p>每期对话一位影像工作者，聊职业选择、审美偏好与创作困境。</p>
+          <ul>
+            <li>《沈知遥：先把人拍好，再谈风格》</li>
+            <li>《顾南野：器材焦虑是没必要的心病》</li>
+            <li>《苏念安：把来信拍成影像的第三年》</li>
+          </ul>
+          <div class="mm-topic-foot"><span>已更新 24 期</span><span>双周更新</span></div>
+        </article>
+
+        <article class="mm-topic">
+          <span class="mm-topic-tag">在地文化</span>
+          <h3>一条街的十二时辰</h3>
+          <p>以时间为线索记录街区生活，呈现城市多元而包容的日常切面。</p>
+          <ul>
+            <li>《卯时：豆浆锅里的第一声沸腾》</li>
+            <li>《午时：菜市场里的手艺江湖》</li>
+            <li>《亥时：收摊之后还有人醒着》</li>
+          </ul>
+          <div class="mm-topic-foot"><span>更新中</span><span>第一季</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关键词解析 / 品牌深度解析 -->
+  <section class="mm-section alt" id="mm-deep">
+    <div class="mm-wrap mm-deep">
+      <div>
+        <div class="mm-sec-kicker">Brand · 品牌深度解析</div>
+        <h2>妙妙影院：一个视频品牌的内容方法论</h2>
+        <p>作为持续运营的原创影视视频品牌，妙妙影院官方网站并不只是一个播放页面。它承载的是一个完整的内容生态：从选题策划、拍摄制作，到社区互动、口碑沉淀，再到创作者成长与多元题材的持续拓展。以下从三个维度拆解我们对“妙妙影院”这一品牌的理解与实践。</p>
+
+        <h3>一、妙妙影院是什么：原创、正版与高清的内容底座</h3>
+        <p>妙妙影院是一家以原创影像为核心的视频品牌，官方网站承担内容展示、创作者服务与社区互动三重职能。平台自成立起便把“原创、正版、高清”作为不可退让的基础标准：所有上线作品需完成版权登记与内容审核，画质不低于 1080P，重点专题提供 4K 版本下载与多终端播放适配。对观众而言，这意味着打开妙妙影院就能看到经过专业筛选的精品内容；对创作者而言，这意味着作品不会被随意搬运，版税与分成机制清晰可查。</p>
+        <p>在垂直领域的定位上，妙妙影院选择纪录片、人物访谈、创作幕后与城市探索作为主线题材。相比追逐热点，我们更愿意用时间换取深度：一个专题可以做上两季，一位创作者可以连续跟拍三年。行业领先并不只是数据上的体量，更是持续运营的能力——平台保持每周固定更新节奏，编辑团队与创作者一起打磨选题，把“值得信赖”落在每一次发布上。</p>
+
+        <h3>二、为什么是妙妙影院：社区感与内容生态的双向建设</h3>
+        <p>视频平台的竞争最终落在内容生态。妙妙影院把社区建设放在与内容生产同等重要的位置：观众的每一条短评、每一次收藏、每一个“想看”的标注，都会进入作品的热度与口碑体系，并反向影响首页推荐。创作者可以看到真实反馈，观众也能看到自己的意见被认真对待。这种双向机制让社区保持活力，也让内容方向不至于脱离真实需求。</p>
+        <p>平台还设置了成长通道：新人创作者可从“创作挑战”赛区起步，优秀作品由官方推荐位曝光；成熟创作者可申请专题合作，获得制作资源与发行支持；品牌合作方则通过定制专题参与内容共创。多元、包容、成长，是妙妙影院对创作者的承诺。我们不要求所有作品都具备同一种风格，但要求每一次表达都足够真实、足够用心。匠心不是慢，而是不敷衍。</p>
+        <p>在技术侧，妙妙影院持续优化播放体验与内容检索能力。高清播放、断点续播、弹幕与评论分层展示、专题合集自动串联，这些看似基础的体验，决定了观众是否愿意长期停留。平台同时开放作品下载与素材授权，方便教育与媒体场景的合理使用，也在社会责任层面推动影像知识的普及。</p>
+
+        <h3>三、妙妙影院的未来：让精品内容与创作者一起成长</h3>
+        <p>面对内容行业的快速变化，妙妙影院坚持三条原则：第一，内容品质优先于数量扩张，宁可在一年内只做少数几个专题，也要保证每个专题都经得起回看；第二，创作者优先于平台曝光，把资源向真正愿意长期创作的人倾斜；第三，用户至上，把观众的时间当作最珍贵的资源，不做标题党，不堆砌情绪。</p>
+        <p>接下来的一年，妙妙影院计划推出“城市影像档案”长期计划，联合多地创作者建立可检索的城市影像资料库；同时上线创作者训练营，围绕剧本、摄影、剪辑与声音设计提供系统课程；并继续完善社区投票与比赛机制，让更多普通人的故事被看见。我们相信，真实的情感与温暖的力量，永远是好内容最稳固的底盘。妙妙影院愿意做那个耐心陪伴的角色，陪创作者成长，陪观众看清更多生活的细节。</p>
+        <p>如果你刚刚认识妙妙影院，可以从焦点片单开始，找一部感兴趣的短片，看完留下一条短评；如果你已经在创作，欢迎通过投稿入口提交作品，让平台的专业编辑与你一起打磨。官方网站会持续更新专题进度、企业动态与官方发布信息，把每一次进步都记录在案。</p>
+      </div>
+      <aside class="mm-deep-aside">
+        <div class="mm-aside-card">
+          <h3>品牌关键词速览</h3>
+          <ol>
+            <li>原创正版 · 高清片库，版权可追溯</li>
+            <li>垂直深耕 · 纪录片与人物访谈为主线</li>
+            <li>社区共创 · 短评与收藏进入推荐体系</li>
+            <li>创作者成长 · 从挑战赛到专题合作</li>
+            <li>持续运营 · 每周固定更新，长期企划</li>
+          </ol>
+        </div>
+        <div class="mm-aside-card">
+          <h3>内容品质承诺</h3>
+          <p>妙妙影院对所有上线作品执行三轮审核：版权核验、内容质量评估与社区规范检查。官方发布内容均标注制作团队与授权信息，支持用户举报与反馈，共同维护值得信赖的内容环境。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 创作者矩阵 -->
+  <section class="mm-section" id="mm-authors">
+    <div class="mm-wrap">
+      <div class="mm-sec-head">
+        <div class="mm-sec-kicker">Creators · 创作者矩阵</div>
+        <h2>妙妙影院签约与入驻创作者</h2>
+        <p>他们来自不同城市与职业背景，共同构成了妙妙影院的内容生态。每位创作者都经过平台认证，作品持续更新。</p>
+      </div>
+      <div class="mm-author-grid">
+        <article class="mm-author">
+          <div class="mm-avatar" style="background:linear-gradient(140deg,#1d2a42,#3a4a6b)">沈</div>
+          <div>
+            <h3>沈知遥 <span class="mm-verify">官方认证</span></h3>
+            <div class="mm-author-field">纪录片导演 · 城市影像</div>
+            <p>从业九年，擅长长镜头与自然光记录，代表作《城市微光》系列。她相信镜头应该谦逊，把空间留给被拍摄的人。目前正在筹备第三季，专注于夜间工作者群像。</p>
+            <div class="mm-author-figures"><span>作品 <b>64</b></span><span>粉丝 <b>18.6 万</b></span></div>
+            <button class="mm-author-more" data-mm-author="沈知遥|纪录片导演，从业九年，代表作《城市微光》系列。擅长长镜头与自然光记录，正在筹备第三季夜间工作者群像。" type="button">查看创作者档案 →</button>
+          </div>
+        </article>
+        <article class="mm-author">
+          <div class="mm-avatar" style="background:linear-gradient(140deg,#c98f27,#e8b04b)">顾</div>
+          <div>
+            <h3>顾南野 <span class="mm-verify">官方认证</span></h3>
+            <div class="mm-author-field">摄影师 · 教程干货</div>
+            <p>街头摄影爱好者，做过八年商业摄影后转向内容创作。他的教程强调“先看再拍”，喜欢用简单器材演示复杂光线。每周更新一期实用技巧，累计帮助三万名观众入门影像。</p>
+            <div class="mm-author-figures"><span>作品 <b>102</b></span><span>粉丝 <b>24.1 万</b></span></div>
+            <button class="mm-author-more" data-mm-author="顾南野|街头摄影师，内容以实用技巧与器材评测为主。八年商业摄影经验，擅长自然光构图教学，每周更新一期。" type="button">查看创作者档案 →</button>
+          </div>
+        </article>
+        <article class="mm-author">
+          <div class="mm-avatar" style="background:linear-gradient(140deg,#b8433a,#8f2e27)">苏</div>
+          <div>
+            <h3>苏念安 <span class="mm-verify">官方认证</span></h3>
+            <div class="mm-author-field">情感故事 · 声音设计</div>
+            <p>前电台主播，擅长把文字转化为影像情绪。她的《深夜电台》系列以听众来信为素材，用极简场景拍出丰厚情感，被不少观众称为“睡前必看”。目前专注声音叙事研究。</p>
+            <div class="mm-author-figures"><span>作品 <b>57</b></span><span>粉丝 <b>15.3 万</b></span></div>
+            <button class="mm-author-more" data-mm-author="苏念安|前电台主播，现专注情感影像创作。《深夜电台》系列以听众来信为素材，擅长声音设计与极简场景叙事。" type="button">查看创作者档案 →</button>
+          </div>
+        </article>
+        <article class="mm-author">
+          <div class="mm-avatar" style="background:linear-gradient(140deg,#3f6b5a,#6d9b84)">程</div>
+          <div>
+            <h3>程一白 <span class="mm-verify">官方认证</span></h3>
+            <div class="mm-author-field">剪辑师 · 创作幕后</div>
+            <p>自由剪辑师与短片导演，长期分享制作流程与项目管理经验。他主张把创意拆成可执行的步骤，用模板与清单降低创作门槛。其分镜模板在社区下载量超过五万次。</p>
+            <div class="mm-author-figures"><span>作品 <b>88</b></span><span>粉丝 <b>19.8 万</b></span></div>
+            <button class="mm-author-more" data-mm-author="程一白|自由剪辑师与短片导演，专注创作幕后与流程管理。分享分镜、剪辑与项目执行经验，模板下载量超五万次。" type="button">查看创作者档案 →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据榜单 + 用户口碑 -->
+  <section class="mm-section alt" id="mm-voices">
+    <div class="mm-wrap">
+      <div class="mm-sec-head">
+        <div class="mm-sec-kicker">Ranking &amp; Voices · 榜单与口碑</div>
+        <h2>妙妙影院热度榜与真实用户评价</h2>
+        <p>榜单每周一更新，依据播放完成度、收藏率与短评质量综合计算；评价来自真实账号，未经修饰。</p>
+      </div>
+      <div class="mm-rank-grid">
+        <div class="mm-rank">
+          <h3>本周热度榜</h3>
+          <ol>
+            <li><em>01</em><span>城市微光 · 凌晨四点的早餐铺</span><i>38.6 万</i></li>
+            <li><em>02</em><span>一台老相机拍出的城市质感</span><i>12.4 万</i></li>
+            <li><em>03</em><span>导演访谈：长镜头的理由</span><i>9.7 万</i></li>
+            <li><em>04</em><span>三条街的十二时辰</span><i>8.5 万</i></li>
+            <li><em>05</em><span>深夜电台：把来信拍成片段</span><i>6.2 万</i></li>
+          </ol>
+        </div>
+        <div class="mm-rank">
+          <h3>新人潜力榜</h3>
+          <ol>
+            <li><em>01</em><span>阿禾的菜市场手记</span><i>新晋</i></li>
+            <li><em>02</em><span>旧书店最后一盏灯</span><i>新晋</i></li>
+            <li><em>03</em><span>声音采集：城市的下雨声</span><i>新晋</i></li>
+            <li><em>04</em><span>天台上的三分钟短片</span><i>新晋</i></li>
+            <li><em>05</em><span>祖父的木工工具</span><i>新晋</i></li>
+          </ol>
+        </div>
+        <div class="mm-rank">
+          <h3>口碑优选榜</h3>
+          <ol>
+            <li><em>01</em><span>城市微光 第二季</span><i>4.9 分</i></li>
+            <li><em>02</em><span>镜头背后的人</span><i>4.8 分</i></li>
+            <li><em>03</em><span>一支短片是怎样炼成的</span><i>4.8 分</i></li>
+            <li><em>04</em><span>一条街的十二时辰</span><i>4.7 分</i></li>
+            <li><em>05</em><span>深夜电台影像化</span><i>4.7 分</i></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="mm-comment-grid" style="margin-top:26px">
+        <div class="mm-comment">
+          <div class="mm-comment-head"><span class="mm-c-avatar" style="background:#3a4a6b">林</span><strong>林间有风</strong><span>2026-11-20</span></div>
+          <p>《凌晨四点的早餐铺》看到最后有点想哭。妙妙影院最难得的是不煽情，只是安静地把人拍好。画质是真的高清，细节都能看清。</p>
+          <div class="mm-stars">★★★★★</div>
+        </div>
+        <div class="mm-comment">
+          <div class="mm-comment-head"><span class="mm-c-avatar" style="background:#c98f27">一</span><strong>一只放映机</strong><span>2026-11-19</span></div>
+          <p>剪辑教程那期干货密度太高了，分镜模板我直接下载用在自己的作业里。希望妙妙影院多出这种能落地的内容。</p>
+          <div class="mm-stars">★★★★★</div>
+        </div>
+        <div class="mm-comment">
+          <div class="mm-comment-head"><span class="mm-c-avatar" style="background:#b8433a">周</span><strong>周末不加班</strong><span>2026-11-18</span></div>
+          <p>收藏夹里一半是妙妙影院的片子。专题做得有体系，不像刷短视频那样看完就忘。就是更新再快一点就更好了。</p>
+          <div class="mm-stars">★★★★☆</div>
+        </div>
+        <div class="mm-comment">
+          <div class="mm-comment-head"><span class="mm-c-avatar" style="background:#3f6b5a">阿</span><strong>阿禾记录本</strong><span>2026-11-16</span></div>
+          <p>作为新人创作者说两句：投稿后的反馈很具体，编辑会指出节奏问题，不是敷衍的“继续加油”。这对创作者很重要。</p>
+          <div class="mm-stars">★★★★★</div>
+        </div>
+        <div class="mm-comment">
+          <div class="mm-comment-head"><span class="mm-c-avatar" style="background:#6b4f7a">小</span><strong>小满的相机</strong><span>2026-11-15</span></div>
+          <p>摄影那期的配色思路讲得清楚，跟着拍了一下午，确实有进步。社区氛围也不错，评论区很少吵架。</p>
+          <div class="mm-stars">★★★★☆</div>
+        </div>
+        <div class="mm-comment">
+          <div class="mm-comment-head"><span class="mm-c-avatar" style="background:#2f5d7c">远</span><strong>远山与海</strong><span>2026-11-13</span></div>
+          <p>用投影看妙妙影院的纪录片，效果出乎意料地好。平台对正版和画质的坚持，观众是能感受到的。</p>
+          <div class="mm-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 企业动态 + FAQ + 合作 -->
+  <section class="mm-section" id="mm-news">
+    <div class="mm-wrap">
+      <div class="mm-sec-head">
+        <div class="mm-sec-kicker">News &amp; Help · 企业动态与帮助</div>
+        <h2>妙妙影院最新企业动态与常见问题</h2>
+        <p>这里记录平台的官方发布、内容更新与规则调整，也回答观众和创作者最常关心的问题。</p>
+      </div>
+      <div class="mm-news-grid">
+        <div>
+          <div class="mm-news-list">
+            <div class="mm-news-item">
+              <div class="mm-news-date">2026.11.22</div>
+              <div>
+                <h3>「城市微光」第二季第 6 集上线，4K 片源同步开放</h3>
+                <p>本集聚焦凌晨早餐铺，官方同步发布导演手记与拍摄地图，专题页可查看完整片单。</p>
+              </div>
+            </div>
+            <div class="mm-news-item">
+              <div class="mm-news-date">2026.11.18</div>
+              <div>
+                <h3>创作者训练营第二期开放报名</h3>
+                <p>课程覆盖剧本、摄影、剪辑与声音设计，限额 200 人，报名后需提交一份原创作品简述。</p>
+              </div>
+            </div>
+            <div class="mm-news-item">
+              <div class="mm-news-date">2026.11.12</div>
+              <div>
+                <h3>平台内容规范更新：明确二次创作标注要求</h3>
+                <p>为保护原创版权，妙妙影院更新二创标注规则，涉及引用片段的作品须在简介中注明来源与授权情况。</p>
+              </div>
+            </div>
+            <div class="mm-news-item">
+              <div class="mm-news-date">2026.11.05</div>
+              <div>
+                <h3>「一条街的十二时辰」新增三座城市拍摄计划</h3>
+                <p>专题将扩展至更多城市，欢迎本地创作者提交街区观察提案，入选者将获得制作支持。</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="font-size:17px;color:var(--mm-ink);font-weight:800;margin:26px 0 12px">合作品牌与伙伴</h3>
+          <div class="mm-partner-wall">
+            <div class="mm-partner"><b>光影器材社</b><span>设备支持</span></div>
+            <div class="mm-partner"><b>城市文化馆</b><span>联合策展</span></div>
+            <div class="mm-partner"><b>声场实验室</b><span>声音制作</span></div>
+            <div class="mm-partner"><b>青野书店</b><span>线下放映</span></div>
+            <div class="mm-partner"><b>胶片档案馆</b><span>素材合作</span></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:17px;color:var(--mm-ink);font-weight:800;margin-bottom:14px">常见问题 FAQ</h3>
+          <div class="mm-faq">
+            <details>
+              <summary>妙妙影院的内容是正版吗？</summary>
+              <p>是。平台所有上线作品均完成版权登记或授权备案，页面标注制作团队与授权信息，支持举报与反馈，共同维护正版环境。</p>
+            </details>
+            <details>
+              <summary>如何申请成为入驻创作者？</summary>
+              <p>通过页面底部投稿入口提交作品链接与创作简介，编辑会在 7 个工作日内反馈。通过后即可获得创作者主页与数据后台。</p>
+            </details>
+            <details>
+              <summary>为什么部分影片只提供 1080P？</summary>
+              <p>4K 片源需要原始素材与转码资源，部分早期作品暂未提供更高规格。平台会逐步补充，重点专题优先处理。</p>
+            </details>
+            <details>
+              <summary>收藏和点赞会影响推荐吗？</summary>
+              <p>会。收藏率与短评质量是榜单计算的重要维度，真实互动会帮助好作品获得更多曝光。</p>
+            </details>
+            <details>
+              <summary>可以下载影片用于教学或放映吗？</summary>
+              <p>个人学习可下载标注了开放下载的作品；公开放映或商业使用需提前申请授权，平台会提供相应许可说明。</p>
+            </details>
+            <details>
+              <summary>专题更新频率是怎样的？</summary>
+              <p>重点专题一般为双周更新，日常栏目保持每周更新。具体进度会在企业动态与专题页同步公告。</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 投稿 -->
+  <section class="mm-section alt" id="mm-submit">
+    <div class="mm-wrap">
+      <div class="mm-submit">
+        <div>
+          <h2>把你的故事交给妙妙影院</h2>
+          <p>无论是三分钟的日常记录，还是一整季的城市观察，我们都愿意认真看完。妙妙影院官方网站长期开放投稿，提供编辑反馈、制作支持与官方推荐位，让好内容被更多人看见。</p>
+          <div class="mm-submit-steps">
+            <span>1. 提交作品简述</span>
+            <span>2. 编辑反馈</span>
+            <span>3. 打磨与上线</span>
+            <span>4. 社区互动</span>
+          </div>
+        </div>
+        <div class="mm-submit-actions">
+          <button class="mm-btn mm-btn-gold" data-mm-submit type="button">立即投稿</button>
+          <button class="mm-btn mm-btn-line" data-mm-report type="button">反馈与举报</button>
+          <button class="mm-btn mm-btn-line" data-mm-share type="button">分享本页</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="mm-footer">
+  <div class="mm-wrap">
+    <div class="mm-footer-grid">
+      <div class="mm-footer-brand">
+        <div class="mm-logo-name">妙妙<span>影院</span></div>
+        <p>妙妙影院官方网站，专注原创影视内容与创作者社区的视频品牌。我们坚持原创、正版、高清，持续运营一个有品质、有口碑的内容生态。</p>
+      </div>
+      <div>
+        <h3>内容导航</h3>
+        <ul>
+          <li><a href="#mm-focus">焦点内容</a></li>
+          <li><a href="#mm-topics">专题企划</a></li>
+          <li><a href="#mm-deep">品牌解析</a></li>
+          <li><a href="#mm-authors">创作者矩阵</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>创作者服务</h3>
+        <ul>
+          <li><a href="#mm-submit">作品投稿</a></li>
+          <li><a href="#mm-news">企业动态</a></li>
+          <li><a href="#mm-voices">榜单与口碑</a></li>
+          <li><a href="#mm-news">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于平台</h3>
+        <ul>
+          <li><a href="#mm-hero">品牌介绍</a></li>
+          <li><a href="#mm-deep">内容方法论</a></li>
+          <li><a href="#mm-news">合作与授权</a></li>
+          <li><a href="#mm-news">反馈渠道</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mm-footer-bottom">
+      <span>妙妙影院官方网站 | 版权所有 © 2026 | 持续运营中</span>
+      <span>原创内容 · 正版授权 · 高清播放</span>
+      <span>备案号：妙影备 2026-0186 号</span>
+    </div>
+  </div>
+</footer>
+
+<button class="mm-top-btn" id="mmTopBtn" aria-label="回到顶部" type="button">
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 L14 9 L10.5 9 L10.5 14 L5.5 14 L5.5 9 L2 9 Z" fill="currentColor"/></svg>
+</button>
+
+<div class="mm-toast" id="mmToast" role="status" aria-live="polite"></div>
+
+<div class="mm-modal-mask" id="mmModalMask">
+  <div class="mm-modal" id="mmModal" role="dialog" aria-modal="true" aria-labelledby="mmModalTitle">
+    <button class="mm-modal-close" id="mmModalClose" aria-label="关闭弹窗" type="button">×</button>
+    <h3 id="mmModalTitle">提示</h3>
+    <div id="mmModalBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var toast = document.getElementById('mmToast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('mm-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('mm-show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('mmBurger');
+  var nav = document.getElementById('mmNav');
+  if(burger && nav){
+    burger.addEventListener('click', function(){
+      var open = nav.classList.toggle('mm-open');
+      burger.classList.toggle('mm-open', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+    });
+    nav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){
+        nav.classList.remove('mm-open');
+        burger.classList.remove('mm-open');
+        burger.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* 搜索前端反馈 */
+  var searchInput = document.getElementById('mmSearchInput');
+  var searchBtn = document.getElementById('mmSearchBtn');
+  var searchFeedback = document.getElementById('mmSearchFeedback');
+  var searchIndex = [
+    {k:'城市微光', target:'mm-focus'},
+    {k:'早餐铺', target:'mm-focus'},
+    {k:'沈知遥', target:'mm-authors'},
+    {k:'顾南野', target:'mm-authors'},
+    {k:'苏念安', target:'mm-authors'},
+    {k:'程一白', target:'mm-authors'},
+    {k:'专题', target:'mm-topics'},
+    {k:'榜单', target:'mm-voices'},
+    {k:'企业动态', target:'mm-news'},
+    {k:'投稿', target:'mm-submit'},
+    {k:'常见问题', target:'mm-news'},
+    {k:'教程', target:'mm-focus'}
+  ];
+  function runSearch(){
+    var q = (searchInput && searchInput.value || '').trim();
+    if(!q){
+      if(searchFeedback) searchFeedback.textContent = '输入关键词试试，例如“城市微光”或“投稿”';
+      return;
+    }
+    var hit = searchIndex.filter(function(item){ return item.k.indexOf(q) >= 0; });
+    if(hit.length){
+      if(searchFeedback) searchFeedback.textContent = '找到 ' + hit.length + ' 条相关内容，正在为你定位';
+      var sec = document.getElementById(hit[0].target);
+      if(sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+      showToast('已定位到相关内容：' + hit[0].k);
+    }else{
+      if(searchFeedback) searchFeedback.textContent = '暂未找到「' + q + '」，可尝试“专题”“榜单”或创作者名';
+      showToast('暂无匹配结果，换个关键词试试');
+    }
+  }
+  if(searchBtn) searchBtn.addEventListener('click', runSearch);
+  if(searchInput){
+    searchInput.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); runSearch(); }
+    });
+    searchInput.addEventListener('input', function(){
+      if(searchFeedback) searchFeedback.textContent = searchInput.value ? '按回车或点击搜索开始检索' : '';
+    });
+  }
+
+  /* 点赞 / 收藏切换 */
+  document.querySelectorAll('[data-mm-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('[data-mm-count]');
+      var raw = countEl ? parseInt(countEl.getAttribute('data-mm-count'), 10) : 0;
+      var liked = btn.classList.toggle('mm-liked');
+      var next = liked ? raw + 1 : raw;
+      if(countEl){
+        countEl.setAttribute('data-mm-count', next);
+        countEl.textContent = next >= 10000 ? (next / 10000).toFixed(1) + ' 万' : String(next);
+      }
+      showToast(liked ? '已点赞，感谢你的支持' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('[data-mm-save]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('mm-saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏夹' : '已移出收藏夹');
+    });
+  });
+
+  /* 弹窗 */
+  var mask = document.getElementById('mmModalMask');
+  var modalTitle = document.getElementById('mmModalTitle');
+  var modalBody = document.getElementById('mmModalBody');
+  var modalClose = document.getElementById('mmModalClose');
+  function openModal(title, html){
+    if(!mask) return;
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    mask.classList.add('mm-show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    if(!mask) return;
+    mask.classList.remove('mm-show');
+    document.body.style.overflow = '';
+    modalBody.innerHTML = '';
+  }
+  if(modalClose) modalClose.addEventListener('click', closeModal);
+  if(mask) mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && mask && mask.classList.contains('mm-show')) closeModal();
+  });
+
+  /* 评论弹窗 */
+  document.querySelectorAll('[data-mm-comment]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openModal('写下你的评论', '<p>分享你对这部片子的真实感受，妙妙影院编辑会认真阅读每一条短评。</p>' +
+        '<form class="mm-form" id="mmCommentForm">' +
+        '<input type="text" placeholder="你的昵称" required maxlength="18">' +
+        '<textarea rows="4" placeholder="这条影片打动你的地方是……" required maxlength="240"></textarea>' +
+        '<button type="submit">提交评论</button></form>');
+      var form = document.getElementById('mmCommentForm');
+      if(form){
+        form.addEventListener('submit', function(ev){
+          ev.preventDefault();
+          closeModal();
+          showToast('评论已提交，审核通过后将展示');
+        });
+      }
+    });
+  });
+
+  /* 作者信息弹窗 */
+  document.querySelectorAll('[data-mm-author]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var raw = btn.getAttribute('data-mm-author') || '';
+      var parts = raw.split('|');
+      var name = parts[0] || '创作者';
+      var desc = parts[1] || '';
+      openModal(name + ' · 创作者档案',
+        '<p>' + desc + '</p>' +
+        '<p>该创作者通过妙妙影院官方认证，作品持续更新中。可在创作者主页查看全部作品与更新计划。</p>' +
+        '<form class="mm-form" id="mmFollowForm"><button type="submit">关注这位创作者</button></form>');
+      var f = document.getElementById('mmFollowForm');
+      if(f){
+        f.addEventListener('submit', function(ev){
+          ev.preventDefault();
+          closeModal();
+          showToast('已关注 ' + name);
+        });
+      }
+    });
+  });
+
+  /* 分享 */
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        resolve();
+      }catch(err){ reject(err); }
+    });
+  }
+  document.querySelectorAll('[data-mm-share]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var shareText = '妙妙影院官方网站 · 原创影视内容与创作者社区';
+      copyText(shareText).then(function(){
+        showToast('页面信息已复制，可分享给朋友');
+      }).catch(function(){
+        showToast('分享链接：妙妙影院官方网站');
+      });
+    });
+  });
+
+  /* 投稿弹窗 */
+  document.querySelectorAll('[data-mm-submit]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openModal('创作者投稿',
+        '<p>请填写作品基本信息，妙妙影院编辑会在 7 个工作日内反馈。</p>' +
+        '<form class="mm-form" id="mmSubmitForm">' +
+        '<input type="text" placeholder="作品名称" required maxlength="40">' +
+        '<input type="text" placeholder="作品链接或素材说明" required maxlength="120">' +
+        '<textarea rows="3" placeholder="用 100 字介绍你的创作灵感与拍摄思路" required maxlength="200"></textarea>' +
+        '<button type="submit">提交作品</button></form>');
+      var form = document.getElementById('mmSubmitForm');
+      if(form){
+        form.addEventListener('submit', function(ev){
+          ev.preventDefault();
+          closeModal();
+          showToast('投稿成功，编辑会在 7 个工作日内反馈');
+        });
+      }
+    });
+  });
+
+  /* 举报反馈 */
+  document.querySelectorAll('[data-mm-report]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openModal('反馈与举报',
+        '<p>如发现版权问题、内容违规或体验故障，请告诉我们，平台会尽快处理。</p>' +
+        '<form class="mm-form" id="mmReportForm">' +
+        '<input type="text" placeholder="问题类型，如版权、内容、功能" required maxlength="30">' +
+        '<textarea rows="3" placeholder="具体说明" required maxlength="200"></textarea>' +
+        '<button type="submit">提交反馈</button></form>');
+      var form = document.getElementById('mmReportForm');
+      if(form){
+        form.addEventListener('submit', function(ev){
+          ev.preventDefault();
+          closeModal();
+          showToast('反馈已收到，感谢你的监督');
+        });
+      }
+    });
+  });
+
+  /* 回到顶部 */
+  var topBtn = document.getElementById('mmTopBtn');
+  if(topBtn){
+    window.addEventListener('scroll', function(){
+      topBtn.classList.toggle('mm-show', window.scrollY > 480);
+    }, {passive:true});
+    topBtn.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+})();
+</script>
+</body>
+  </html>
